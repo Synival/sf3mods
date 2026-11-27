@@ -8,11 +8,10 @@ _queueBCmdMessageIfSettingOn = 0x06081590;
 _queueBCmdMessageAlways      = 0x060815c4;
 
 _getBaseAttackDamage         = 0x06081e0c;
-_getCurrentFriendshipStatBoost = 0x060863e4;
 _getAttackEffectivenessPower = 0x06081754;
 _getDefPiercingBonus         = 0x0608288c;
-
 _applyAntidoteLv2            = 0x06084b74;
+_getCurrentFriendshipStatBoost = 0x060863e4;
 
 _g_specialAttackTable        = 0x06086d18;
 

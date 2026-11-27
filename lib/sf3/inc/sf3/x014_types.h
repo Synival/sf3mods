@@ -144,6 +144,38 @@ static_assert(offsetof(polyChar_scn1_t, boundingBoxHalfSize) == 0x78);
 static_assert(offsetof(polyChar_scn1_t, inAttackAnimation)   == 0xe0);
 static_assert(sizeof(polyChar_scn1_t) == 0x10c);
 
+typedef struct _polyChar_scn2_t {
+    uint8_t stuff_0x000[0x5c];
+
+    // (offset is now 0x05c)
+    FIXED currentFrameFixed;
+
+    // (offset is now 0x060)
+    uint8_t stuff_0x060[0x06];
+
+    // (offset is now 0x066)
+    int16_t animId;
+
+    // (offset is now 0x068)
+    uint8_t stuff_0x068[0x08];
+
+    // (offset is now 0x070)
+    int16_t polygonCount;
+    int16_t pointCount;
+
+    // (offset is now 0x074)
+    uint8_t stuff_0x074[0x130];
+
+    // 0x1a4 bytes
+} polyChar_scn2_t;
+
+static_assert(offsetof(polyChar_scn2_t, currentFrameFixed) == 0x05c);
+static_assert(offsetof(polyChar_scn2_t, animId)            == 0x066);
+static_assert(offsetof(polyChar_scn2_t, stuff_0x068)       == 0x068);
+static_assert(offsetof(polyChar_scn2_t, polygonCount)      == 0x070);
+static_assert(offsetof(polyChar_scn2_t, stuff_0x074)       == 0x074);
+static_assert(sizeof(polyChar_scn2_t) == 0x1a4);
+
 // TODO: Are Scn3 + PD the same?
 typedef struct _polyChar_scn3_t {
     // Not all of this is known, and not all of this has been entered yet out of laziness.
@@ -180,9 +212,9 @@ typedef struct _polyChar_scn3_t {
     int16_t pointCount;
 
     // (offset is now 0x74)
-    uint8_t stuff_0x74[0x104];
+    uint8_t stuff_0x74[0x14c];
 
-    // 0x178 bytes
+    // 0x1c0 bytes
 } polyChar_scn3_t;
 
 static_assert(offsetof(polyChar_scn3_t, pos)            == 0x20);
@@ -191,10 +223,12 @@ static_assert(offsetof(polyChar_scn3_t, unitId)         == 0x44);
 static_assert(offsetof(polyChar_scn3_t, animationSpeed) == 0x54);
 static_assert(offsetof(polyChar_scn3_t, animCount)      == 0x64);
 static_assert(offsetof(polyChar_scn3_t, polygonCount)   == 0x70);
-static_assert(sizeof(polyChar_scn3_t) == 0x178);
+static_assert(sizeof(polyChar_scn3_t) == 0x1c0);
 
 #if SCENARIO == 1
 typedef polyChar_scn1_t polyChar_t;
+#elif SCENARIO == 2
+typedef polyChar_scn2_t polyChar_t;
 #elif SCENARIO >= 3
 typedef polyChar_scn3_t polyChar_t;
 #endif
