@@ -1,8 +1,14 @@
-; Consolidating spell power functions:
-; ------------------------------------
-
-; - getSpellAttackPowerInnate() + new subroutine
+; Updated getSpellAttackPowerInnate() + new subroutine
 { elf=x013changes.elf section=.getSpellPowerAttackInnate offset=0x1df8 until=0x1e8c }
 
-; - getSpellAttackPowerScripted()
-{ elf=x013changes.elf section=.getSpellPowerAttackScripted offset=0x1e8c until=0x1f0c }
+; Updated getSpellAttackPowerScripted() that calls new subroutine
+{ elf=x013changes.elf section=.getSpellPowerAttackScripted offset=0x1e8c until=0x1e98 }
+
+; setOffensiveSpellCrit()
+{ elf=x013changes.elf section=.setOffensiveSpellCrit offset=0x1e98 until=0x1f0c }
+
+; Replace a simple 'g_criticalHit = true' statement with 'setOffensiveSpellCrit()'
+4770,e101,d007 ; mov setOffensiveSpellCrit_addr,r0
+4772,d207,400b ; jsr @r0
+4774,2210,0009 ; nop
+4790,06087ea0,06081e98

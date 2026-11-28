@@ -15,6 +15,12 @@ SECTIONS
     . = 0x06081cb4;
     .getSpellPowerAttackScripted : {
         KEEP(*(.getSpellPowerAttackScripted));
+        . = ALIGN(4);
+    }
+
+    . = 0x06081cc0;
+    .setOffensiveSpellCrit : {
+        KEEP(*(.setOffensiveSpellCrit));
         *(.text .text.*)
         . = ALIGN(4);
         *(.rodata .rodata.*)

@@ -1,0 +1,15 @@
+; writeBattleDebugInfo() strings + tables
+{ elf=x014changes.elf section=.writeDebugBattleInfoStrings offset=0x0818 until=0x0880 }
+
+; writeBattleDebugInfo()
+{ elf=x014changes.elf section=.writeDebugBattleInfo offset=0x0880 until=0x0a50 }
+
+; getPowerMsgDimensions()
+{ elf=x014changes.elf section=.getPowerMsgDimensions offset=0x0a50 until=0x0a7c }
+
+; writePowerMsgToDialog()
+{ elf=x014changes.elf section=.writePowerMsgToDialog offset=0x0a7c until=0x0bac }
+
+; In startBattlePopupDialog(), use "power" versions of existing functions
+279c,06036168,06088a50
+27a8,060360d8,06088a7c
