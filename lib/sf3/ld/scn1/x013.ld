@@ -23,8 +23,8 @@ _g_criticalHit                 = 0x06087f00;
 _g_counterAttack               = 0x06087f01;
 _g_attackDodged                = 0x06087f02;
 _g_effectivenessBonus          = 0x06087f0b;
-_g_attackerSpecialID           = 0x06087f12;
-_g_victimSpecialID             = 0x06087f14;
+_g_attackerSpecialID           = 0x06087f14;
+_g_victimSpecialID             = 0x06087f16;
 _g_battleTurnAction            = 0x06087fac;
 
 /* In scratch memory */
